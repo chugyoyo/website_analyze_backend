@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import javax.servlet.http.HttpServletRequest;
+import java.util.Date;
 
 @RestController
 @RequestMapping("/test")
@@ -24,6 +25,8 @@ public class TestController {
         String userAgent = request.getHeader("User-Agent");
         int remotePort = request.getRemotePort();
         String remoteHost = request.getRemoteHost();
+        Date date = new Date();
+        long currentTimeMillis = System.currentTimeMillis();
 
         // ——————————————————————————————————————————————————————————————————————————————————————————————————
 
@@ -31,5 +34,8 @@ public class TestController {
         System.out.println(userAgent);
         System.out.println(remotePort);
         System.out.println(remoteHost);
+        System.out.println(date);
+        System.out.println(currentTimeMillis);
+
     }
 }
