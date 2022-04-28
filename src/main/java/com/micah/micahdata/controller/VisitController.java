@@ -27,7 +27,7 @@ public class VisitController {
         if (bool) {
             return ResponseBuilder.success(true);
         } else {
-            return ResponseBuilder.fail(false);
+            return ResponseBuilder.fail("visit fail");
         }
     }
 }

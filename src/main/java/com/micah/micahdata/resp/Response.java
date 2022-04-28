@@ -2,7 +2,7 @@ package com.micah.micahdata.resp;
 
 public class Response {
     private int code;
-    private String massage;
+    private String message;
     private Object data;
 
     public Response() {
@@ -10,7 +10,7 @@ public class Response {
 
     public Response(int code, String massage, Object data) {
         this.code = code;
-        this.massage = massage;
+        this.message = massage;
         this.data = data;
     }
 
@@ -22,12 +22,12 @@ public class Response {
         this.code = code;
     }
 
-    public String getMassage() {
-        return massage;
+    public String getMessage() {
+        return message;
     }
 
-    public void setMassage(String massage) {
-        this.massage = massage;
+    public void setMessage(String massage) {
+        this.message = massage;
     }
 
     public Object getData() {
