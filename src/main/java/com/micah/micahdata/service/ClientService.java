@@ -54,6 +54,7 @@ public class ClientService {
     public Map genJWT(String clientId) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("clientId", clientId);
+        System.out.println("token save clientId :" + clientId);
         String token = JWTUtil.createJWT(claims, appConfig.getJwtSubject(), appConfig.getJwtSecret(), appConfig.getJwtLife());
         HashMap<String, String> tokenMap = new HashMap<>();
         tokenMap.put("token", token);

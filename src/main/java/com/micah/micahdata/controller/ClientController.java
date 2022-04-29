@@ -24,6 +24,7 @@ public class ClientController {
     /**
      * 用户登录
      * 账号id+密码
+     *
      * @param clientDto
      * @return
      */
@@ -35,17 +36,16 @@ public class ClientController {
         } else {
             return ResponseBuilder.success(clientService.genJWT(client.getClientId()));
         }
-
     }
 
     /**
      * 新建用户
+     *
      * @param clientDto
      * @return
      */
     @PostMapping("/create")
     public Response createClient(@RequestBody ClientDto clientDto) {
-        System.out.println(clientDto);
         boolean bool = clientService.createClient(clientDto);
         if (bool) {
             return ResponseBuilder.success(true);
@@ -56,6 +56,7 @@ public class ClientController {
 
     /**
      * 获取客户信息
+     *
      * @return
      */
     @GetMapping("/info")
@@ -73,10 +74,11 @@ public class ClientController {
     /**
      * 前端登录信息注销，只为了得到一个响应，就会reset所有的东西，
      * 这样前端会回到最初的状态。前端+后端也就回到了最初的状态
+     *
      * @return
      */
     @PostMapping("/logout")
-    public Response logout(){
+    public Response logout() {
         return ResponseBuilder.success(null);
     }
 }
