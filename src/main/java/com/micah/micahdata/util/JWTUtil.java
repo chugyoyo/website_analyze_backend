@@ -9,6 +9,9 @@ import javax.crypto.spec.SecretKeySpec;
 import java.util.Date;
 import java.util.Map;
 
+/**
+ * http://www.ruanyifeng.com/blog/2018/07/json_web_token-tutorial.html
+ */
 @Slf4j
 public class JWTUtil {
     private JWTUtil() {

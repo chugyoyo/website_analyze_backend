@@ -8,6 +8,7 @@ import com.micah.micahdata.resp.ResponseBuilder;
 import com.micah.micahdata.service.ClientService;
 import com.micah.micahdata.util.JWTUtil;
 import com.micah.micahdata.web.WebContext;
+import org.springframework.context.annotation.Scope;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;

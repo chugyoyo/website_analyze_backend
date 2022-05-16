@@ -11,6 +11,7 @@ mybatis:
   configuration:
     map-underscore-to-camel-case: true
 jwt:
-  subject: 2134123123
+  subject: micahdata
   secret: asdfhaskdjfhdskhfkhsdfdf
-  life: 1000000
+  ## millis : 1000 (ms) * 3600 (s) * 5 (h)
+  life: 18000000

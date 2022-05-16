@@ -11,4 +11,10 @@ public class Helper {
             System.out.println((int) (10000 * Math.random()) + ",");
         }
     }
+
+    @Test
+    void test2(){
+        long nowMillis = System.currentTimeMillis();
+        System.out.println(nowMillis);
+    }
 }

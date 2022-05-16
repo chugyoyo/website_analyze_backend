@@ -20,10 +20,11 @@ public class VisitController {
     private VisitService visitService;
 
     @GetMapping("/new")
-    public Response visit(@RequestParam("siteId") String siteId, HttpServletRequest request) {
-        String requestURI = request.getRequestURI();
+    public Response visit(@RequestParam("key") String siteId,
+                          @RequestParam("url") String url,
+                          HttpServletRequest request) {
         String remoteHost = request.getRemoteHost();
-        boolean bool = visitService.saveVisit(siteId, requestURI, remoteHost);
+        boolean bool = visitService.saveVisit(siteId, url, remoteHost);
         if (bool) {
             return ResponseBuilder.success(true);
         } else {

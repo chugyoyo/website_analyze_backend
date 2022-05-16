@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test</title>
+    <script>
+        (function () {
+            let url = window.location.href;
+            let hm = document.createElement("script");
+            hm.src = "http://192.168.1.5:9090/test/record?url=" + url;
+            // hm.src = "http://www.micahdata.com/test/record?url=" + url;
+            let s = document.getElementsByTagName("script")[0];
+            s.parentNode.insertBefore(hm, s);
+        })();
+    </script>
+</head>
+<body>
+
+</body>
+</html>
