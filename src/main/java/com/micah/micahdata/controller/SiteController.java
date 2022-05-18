@@ -34,4 +34,9 @@ public class SiteController {
         List<SiteDto> siteList = siteService.getSiteList(clientId);
         return ResponseBuilder.success(siteList);
     }
+
+    @GetMapping("/info")
+    public Response siteInfo(@RequestParam("siteId") String siteId) {
+        return ResponseBuilder.success(siteService.getSiteInfo(siteId));
+    }
 }

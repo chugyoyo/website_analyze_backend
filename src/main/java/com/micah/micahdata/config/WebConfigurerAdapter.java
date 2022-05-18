@@ -34,7 +34,7 @@ public class WebConfigurerAdapter extends WebMvcConfigurationSupport {
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(webServiceInterceptor())
-                .addPathPatterns("/client/**","/site/**")
+                .addPathPatterns("/client/**","/site/**","/stats/**")
                 .excludePathPatterns("/client/login");
     }
 

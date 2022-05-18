@@ -4,6 +4,8 @@ import cn.hutool.core.util.StrUtil;
 import com.micah.micahdata.constant.Charsets;
 import com.micah.micahdata.constant.Consts;
 
+import java.util.Random;
+
 /**
  * 字符串处理工具类<br>
  * 扩展了hutool的StrUtil
