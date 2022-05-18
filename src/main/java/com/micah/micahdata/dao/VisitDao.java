@@ -2,6 +2,7 @@ package com.micah.micahdata.dao;
 
 import com.micah.micahdata.dto.PageItem;
 import com.micah.micahdata.po.PagePo;
+import com.micah.micahdata.po.PvUvMonthPo;
 import com.micah.micahdata.po.PvUvPo;
 import com.micah.micahdata.po.VisitPo;
 import org.apache.ibatis.annotations.Insert;
@@ -27,13 +28,13 @@ public interface VisitDao {
             "limit #{offset},#{limit}")
     public List<PageItem> getPageList(PagePo pagePo);
 
-    @Select("select count(distinct visit_host,visit_time) uv,count(visit_site_id) pv\n" +
+    @Select("select month_time,count(distinct visit_host,visit_time) uv,count(visit_site_id) pv\n" +
             "from site left join visit_month\n" +
             "on site_id = visit_site_id\n" +
             "where site_id = #{siteId}\n" +
             "and visit_time between #{start} and #{end}\n" +
             "group by year_time,month_time")
-    public List<PvUvPo> getMonthPvUv(String siteId, Date start, Date end);
+    public List<PvUvMonthPo> getMonthPvUv(String siteId, Date start, Date end);
 
     @Select("select visit_time,count(distinct visit_host,visit_time) uv,count(visit_site_id) pv\n" +
             "from site left join visit\n" +

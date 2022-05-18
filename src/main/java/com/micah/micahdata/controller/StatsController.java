@@ -35,5 +35,14 @@ public class StatsController {
         return ResponseBuilder.success(visitService.getWeekData(siteId));
     }
 
+    @GetMapping("/year")
+    public Response year(@RequestParam("siteId") String siteId){
+        return ResponseBuilder.success(visitService.getYearData(siteId));
+    }
+
+    @GetMapping("/month")
+    public Response month(@RequestParam("siteId") String siteId){
+        return ResponseBuilder.success(visitService.getMonthData(siteId));
+    }
 
 }

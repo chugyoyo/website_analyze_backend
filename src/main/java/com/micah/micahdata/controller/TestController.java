@@ -10,6 +10,7 @@ import com.micah.micahdata.po.VisitPo;
 import com.micah.micahdata.resp.Response;
 import com.micah.micahdata.resp.ResponseBuilder;
 import com.micah.micahdata.service.SiteService;
+import com.micah.micahdata.service.VisitService;
 import com.micah.micahdata.util.StringUtil;
 import com.micah.micahdata.util.TestUtil;
 import com.micah.micahdata.util.TimeUtil;
@@ -35,6 +36,9 @@ public class TestController {
 
     @Resource
     private VisitDao visitDao;
+
+    @Resource
+    private VisitService visitService;
 
     @GetMapping("/ip")
     public String getIp(HttpServletRequest request) {
@@ -157,6 +161,8 @@ public class TestController {
         List<PvUvPo> list = visitDao.getRangeDailyPvUv("2049641b-a8d6-4ead-9693-7b7d61dad361",
                 TimeUtil.getCurrYearFirst(),
                 TimeUtil.getCurrYearLast());
+        System.out.println(TimeUtil.getCurrYearFirst());
+        System.out.println(TimeUtil.getCurrYearLast());
         PvUvDto pvUvDto = new PvUvDto();
         for (PvUvPo pvUvPo : list) {
             pvUvDto.addPvUv(pvUvPo.getPv(), pvUvPo.getUv());
@@ -165,6 +171,11 @@ public class TestController {
             pvUvDto.addPvUv(0, 0);
         }
         return ResponseBuilder.success(pvUvDto);
+    }
+
+    @GetMapping("/month")
+    public Response month(@RequestParam("siteId") String siteId){
+        return ResponseBuilder.success(visitService.getMonthData(siteId));
     }
 
 }
