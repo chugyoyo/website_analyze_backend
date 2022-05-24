@@ -27,10 +27,10 @@ public interface SiteDao {
      * @param siteId
      * @return
      */
-    @Select("select site_name,count(distinct visit_host) ip,count(visit_host) uv,count(visit_site_id) pv " +
+    @Select("select site_name,count(distinct visit_host) ip,count(distinct visit_host,visit_time) uv,count(visit_site_id) pv " +
             "from site left join visit " +
-            "on site.site_id = visit.visit_site_id " +
-            "where site.site_id = #{siteId} " +
+            "on site_id = visit_site_id " +
+            "where site_id = #{siteId} " +
             "group by visit_site_id")
     public SiteInfoDto getSiteInfo(String siteId);
 

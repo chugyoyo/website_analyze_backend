@@ -84,4 +84,36 @@ public class StringUtil extends StrUtil {
         return decode(str, Charsets.UTF_8);
     }
 
+
+    /**
+     * 从http://xxx.xxx:port/xxx?x=x
+     * 中分离出URL部分
+     * @param url
+     * @return
+     */
+    public static String divideURL(final String url) {
+        if (url == null) {
+            return null;
+        }
+        int len = url.length();
+        int i = 0;
+        int begin = 0;
+        int end = len;
+        for (; i < len; i++) {
+            if (i < len - 1 && url.charAt(i) == '/' && url.charAt(i + 1) == '/') {
+                for (i = i + 2; i < len; i++) {
+                    if (url.charAt(i) == '/') {
+                        begin = i;
+                        break;
+                    }
+                }
+            }
+            if (url.charAt(i) == '?') {
+                end = i;
+                break;
+            }
+        }
+        return url.substring(begin, end);
+    }
+
 }
