@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test</title>
+    <script>
+        let ajax = new XMLHttpRequest();
+        let url = window.location.href;
+        ajax.open('get',"http://192.168.1.5:9090/test/record?url=" + url);
+        ajax.send();
+    </script>
+</head>
+<body>
+
+</body>
+</html>

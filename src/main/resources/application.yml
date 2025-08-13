@@ -1,0 +1,17 @@
+server:
+  port: 9090
+spring:
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource #使用druid数据源，替换C3P0
+    url: jdbc:mysql://gz-cynosdbmysql-grp-aolt0r6n.sql.tencentcdb.com:23283/micah_data?useUnicode=true&characterEncoding=utf-8&useSSL=true&serverTimezone=Asia/Shanghai
+    username: root
+    password: Mimashi123!
+    driver-class-name: com.mysql.cj.jdbc.Driver
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+jwt:
+  subject: micahdata
+  secret: asdfhaskdjfhdskhfkhsdfdf
+  ## millis : 1000 (ms) * 3600 (s) * 5 (h)
+  life: 18000000
